@@ -1,0 +1,28 @@
+function reverseVowels(str) {
+    let vowels = 'aeiouAEIOU';
+    let arr = str.split('');
+    let left = 0, right = arr.length - 1;
+
+    while (left < right) {
+        // Move left pointer until it finds a vowel
+        while (left < right && !vowels.includes(arr[left])) {
+            left++;
+        }
+
+        // Move right pointer until it finds a vowel
+        while (left < right && !vowels.includes(arr[right])) {
+            right--;
+        }
+
+        // Swap vowels
+        [arr[left], arr[right]] = [arr[right], arr[left]];
+        left++;
+        right--;
+    }
+
+    return arr.join('');
+}
+
+// Test
+console.log(reverseVowels("hello"));      // holle
+console.log(reverseVowels("javascript")); // jivascrept
